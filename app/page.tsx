@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import ResearchFigureViewer, { type ResearchFigureSource } from "./research-figure-viewer";
 
 type Section = "about" | "research" | "beyond";
-type ResearchItem = { title: string; status: string; summary: string; authors?: string[]; link?: string; linkLabel?: string; image?: string; fullImage?: string; enlargeable?: boolean; imageWidth?: number; imageHeight?: number; imageAlt?: string };
+type ResearchItem = { title: string; status: string; summary: string; authors?: string[]; link?: string; linkLabel?: string; image?: string; corresponding?: boolean; award?: boolean; imageWidth?: number; imageHeight?: number; imageAlt?: string };
 
 const journalImageSizes = "(max-width: 700px) calc((100vw - 91px) / 2), (max-width: 1050px) calc((100vw - 372px) / 3), (max-width: 1370px) calc((100vw - 456px) / 3), 290px";
 
@@ -16,108 +15,136 @@ const navigation: { id: Section; label: string }[] = [
 
 const selected: ResearchItem[] = [
   {
-    title: "Understanding Evidence Dependence in AI Answers",
-    status: "Under review",
-    authors: ["Yuxuan Du", "Phongsakon Konrad", "Shuai Ma", "Qiao Jin", "Xinru Wang", "Zhuoran Lu"],
-    image: "/research/citation.webp",
-    fullImage: "/research/citation-detail.webp",
-    imageWidth: 1000,
-    imageHeight: 520,
-    imageAlt: "Paper teaser showing citation-supported AI answers and the provenance of their underlying evidence",
-    summary: "Multiple citations in an AI answer may trace back to the same underlying evidence. We audit these dependencies and study how making them visible affects users’ judgments.",
+    title: "Many Citations, Shared Evidence: Undisclosed Citation Dependence in Search-Augmented LLM Answers and What Disclosure Changes",
+    status: "ACM CHI 2027 accepted",
+    authors: [
+      "Yuxuan Du",
+      "Phongsakon Konrad",
+      "Shuai Ma",
+      "Qiao Jin",
+      "Xinru Wang",
+      "Zhuoran Lu"
+    ],
+    image: "/research/chi-art.webp",
+    imageWidth: 1536,
+    imageHeight: 1024,
+    imageAlt: "Five citations trace back to a single report.",
+    summary: "Multiple citations in an AI answer may trace back to the same underlying evidence. We audit these dependencies and study how making them visible affects users’ judgment updating."
   },
   {
     title: "Fact-check Your Information (FYI): A Design Probe to Understand How People Actually Fact-check Data-Driven Articles",
     status: "IEEE TVCG, in press · IEEE VIS 2026",
-    authors: ["Nguyen-Truong Thinh*", "Yuxuan Du*", "Phongsakon Mark Konrad", "Arpit Narechania"],
-    image: "/research/fyi.webp",
-    imageWidth: 1000,
-    imageHeight: 598,
-    imageAlt: "FYI design probe with claim detection, AI chat, automated checks, table inspection, and visualization",
+    authors: [
+      "Nguyen-Truong Thinh*",
+      "Yuxuan Du*",
+      "Phongsakon Mark Konrad",
+      "Arpit Narechania"
+    ],
+    image: "/research/fyi-art.webp",
+    imageWidth: 1536,
+    imageHeight: 1024,
+    imageAlt: "AI-assisted and manual checks of a highlighted claim.",
     summary: "FYI is an interactive design probe for studying how readers combine different tools to verify claims in data-driven articles.",
     link: "https://fyi.datavisards-hkust.workers.dev/",
-    linkLabel: "Project",
+    linkLabel: "Project page"
   },
   {
-    title: "Evidence Use in LLM Verification",
-    status: "Under review",
-    authors: ["Yuxuan Du", "Phongsakon Konrad", "Serkan Ayvaz"],
-    image: "/research/grounded-verification.webp",
-    imageWidth: 1600,
-    imageHeight: 754,
-    imageAlt: "SPACE overview showing evidence visibility, evidence-use constraints, post-generation control, and the matched-contrast study design",
-    summary: "Using matched contrasts, SPACE examines how evidence visibility, evidence-use rules, and citation control separately affect LLM verification outcomes.",
-  },
-  {
-    title: "Who Chooses How Preferences Are Aggregated? Auditing Aggregation-Rule Authority in LLM-Based Group Recommendation",
-    status: "Under review · arXiv:2608.23966",
-    authors: ["Yuxuan Du"],
-    image: "/research/group-authority.webp",
-    enlargeable: false,
-    imageWidth: 900,
-    imageHeight: 600,
-    imageAlt: "Conceptual illustration of different users' preferences and three possible sources of aggregation-rule authority: users, model, or unspecified",
-    summary: "We examine how LLMs handle group preference aggregation when authority to choose the rule is unspecified, retained by users, or delegated to the model.",
-    link: "https://arxiv.org/abs/2608.23966",
-    linkLabel: "Preprint",
+    title: "SPACE: Disentangling Grounded LLM Verification via Matched Contrasts",
+    status: "NAACL 2027 under review",
+    link: "https://space-verification.yuxuan-du-sherry.chatgpt.site",
+    linkLabel: "Project page",
+    authors: [
+      "Yuxuan Du",
+      "Phongsakon Konrad",
+      "Serkan Ayvaz"
+    ],
+    image: "/research/space-art.webp",
+    imageWidth: 1536,
+    imageHeight: 1024,
+    imageAlt: "An AI verifier corrects one answer and withholds others.",
+    summary: "SPACE uses matched contrasts to disentangle how different components of grounded LLM verification contribute to observed performance differences."
   },
   {
     title: "What Personalized Agents Make Visible: A Diagnostic Framework for AI-Mediated Judgment",
     status: "UbiComp/ISWC 2026 Reality Mediation Workshop · UbiComp Companion",
-    authors: ["Yuxuan Du", "Shuai Ma", "Zhuoran Lu"],
-    image: "/research/personalized-evidence.webp",
-    enlargeable: false,
-    imageWidth: 900,
-    imageHeight: 600,
-    imageAlt: "Conceptual illustration of two users viewing partly shared and partly distinct evidence through overlapping personalized panes",
-    summary: "Even with the same decision brief, personalized agents may highlight different evidence. This work develops a framework for examining what becomes visible and how recommendations diverge.",
+    authors: [
+      "Yuxuan Du",
+      "Shuai Ma",
+      "Zhuoran Lu"
+    ],
+    link: "https://personalized-agents.yuxuan-du-sherry.chatgpt.site",
+    linkLabel: "Project page",
+    image: "/research/ubicomp-new.webp",
+    imageWidth: 1536,
+    imageHeight: 1024,
+    imageAlt: "Two readers see overlapping sets of evidence about time, safety and people.",
+    summary: "Even with the same decision brief, personalized agents may highlight different evidence. This work develops a framework for examining what becomes visible and how recommendations diverge."
   },
+  {
+    title: "Impact of Cognitive Biases on Environmental Compliance Risk Perceptions in International Construction Projects",
+    image: "/research/frontiers-new.webp",
+    imageWidth: 1536,
+    imageHeight: 1024,
+    imageAlt: "A professional focuses on reassuring information and overlooks a warning about water pollution.",
+    status: "Frontiers in Psychology, 2024",
+    authors: [
+      "Tengyuan Chang",
+      "Yuxuan Du",
+      "Xiaopeng Deng",
+      "Xianru Wang"
+    ],
+    summary: "Drawing on a scenario-based survey of 270 construction professionals, we examine how cultural bias, confirmation bias, and short-term thinking shape judgments of environmental compliance risks.",
+    link: "https://doi.org/10.3389/fpsyg.2024.1397306",
+    linkLabel: "DOI",
+    corresponding: true
+  },
+  {
+    title: "The Cultivation of the Leadership of International Engineering Project Managers",
+    authors: [
+      "Xiaopeng Deng",
+      "Yuxuan Du",
+      "Nini Xia",
+      "Yanliang Niu",
+      "Miao Yu"
+    ],
+    corresponding: true,
+    status: "China Professional Degree Case Center, 2024 · Teaching Case (in Chinese)",
+    image: "/research/teaching-new.webp",
+    imageWidth: 1536,
+    imageHeight: 1024,
+    imageAlt: "Three colleagues review construction plans together on site.",
+    link: "https://drive.google.com/drive/folders/1qQzTjC0nymPmonKeYefr7GLIWX25ZiIm?usp=sharing",
+    linkLabel: "PDF",
+    award: true,
+    summary: "Following a project manager’s experiences in Africa, this case explores how leaders build trust, navigate cultural differences, and develop their leadership skills through real-world project challenges."
+  }
 ];
 
 const ongoing: ResearchItem[] = [
   {
-    title: "Scope Fidelity in LLM-Assisted Refinement",
-    status: "Work in progress",
-    summary: "When refining user text, do LLMs stay within the requested scope, or make substantive changes the user did not authorize?",
-  },
-  {
-    title: "HelpfulWidgets: AI-Enhanced Interface Widgets",
-    status: "Early-stage project",
-    summary: "HelpfulWidgets explores how AI can adapt existing interface widgets to users’ needs while preserving their original functionality and context.",
-  },
+    title: "Locale Widgets: Reader-Driven Localization of Web Visualizations",
+    status: "In progress",
+    summary: "Locale Widgets lets readers customize how published web charts display numbers, dates, units, and other locale-specific information while preserving the underlying data and meaning."
+  }
 ];
 
-const earlier: ResearchItem[] = [
-  {
-    title: "Impact of Cognitive Biases on Environmental Compliance Risk Perceptions in International Construction Projects",
-    status: "Frontiers in Psychology, 2024",
-    authors: ["Tengyuan Chang", "Yuxuan Du", "Xiaopeng Deng", "Xianru Wang"],
-    summary: "This study examines how cognitive biases shape perceptions of environmental compliance risk in international construction projects.",
-    link: "https://doi.org/10.3389/fpsyg.2024.1397306",
-    linkLabel: "DOI",
-  },
-];
-
-function ResearchList({ items, onEnlarge, variant = "selected" }: { items: ResearchItem[]; onEnlarge: (figure: ResearchFigureSource) => void; variant?: "selected" | "ongoing" | "earlier" }) {
+function ResearchList({ items, variant = "selected" }: { items: ResearchItem[]; variant?: "selected" | "ongoing" }) {
   return (
     <div className="research-list">
       {items.map((item) => {
         const image = item.image;
         const figureImage = image && <span className="research-image-surface"><img src={image} width={item.imageWidth} height={item.imageHeight} alt={item.imageAlt} loading="lazy" decoding="async" /></span>;
-        const statusTone = variant === "ongoing" ? "ongoing" : item.status.startsWith("Under review") ? "review" : "published";
+        const statusTone = variant === "ongoing" ? "ongoing" : item.status.includes("under review") ? "review" : "published";
         return (
         <article className={`research-item${item.image ? " research-item-illustrated" : ""}`} key={item.title}>
           {image && <figure className="research-thumbnail">
-            {item.enlargeable === false ? figureImage : <button type="button" className="research-figure-trigger" aria-label={`Enlarge figure: ${item.title}`} aria-haspopup="dialog"
-              onClick={() => onEnlarge({ title: item.title, src: item.fullImage ?? image, fallbackSrc: image, alt: item.imageAlt ?? item.title })}>
-              {figureImage}
-              <span className="research-figure-hint" aria-hidden="true">View figure <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" /></svg></span>
-            </button>}
+            {figureImage}
           </figure>}
           <div className="research-details">
             <h4 className="research-title">{item.title}</h4>
-            {item.authors && <p className="research-authors">{item.authors.map((author, index) => <span key={author}>{index > 0 && ", "}{author.startsWith("Yuxuan Du") ? <strong>{author}</strong> : author}</span>)}</p>}
+            {item.authors && <p className="research-authors">{item.authors.map((author, index) => <span key={author}>{index > 0 && ", "}{author.startsWith("Yuxuan Du") ? <strong>{author}{item.corresponding && <sup aria-label="Corresponding author">#</sup>}</strong> : author}</span>)}</p>}
             <p className={`research-status research-status-${statusTone}`}>{item.status}{item.link && <> · <a className="text-link" href={item.link} target="_blank" rel="noreferrer">{item.linkLabel}</a></>}</p>
+            {item.award && <p className="case-award">🏆 Outstanding Teaching Case Award</p>}
             <p className="research-summary">{item.summary}</p>
           </div>
         </article>
@@ -144,7 +171,6 @@ function getHashSection(): Section | null {
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<Section>("about");
-  const [enlargedFigure, setEnlargedFigure] = useState<ResearchFigureSource | null>(null);
   const content = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -246,7 +272,7 @@ export default function Home() {
             <header className="page-heading"><h2 id="about-heading">About me</h2></header>
             <div className="about-copy">
               <p className="about-lead">I’m Yuxuan Du, an early-career researcher working in human–computer interaction (HCI) and artificial intelligence (AI).</p>
-              <p>I currently work with <a className="advisor-link" href="https://zhuoranlu.github.io/" target="_blank" rel="noreferrer">Dr. Zhuoran Lu</a> on Human–AI Interaction research and collaborate with <a className="advisor-link" href="https://narechania.com/" target="_blank" rel="noreferrer">Prof. Arpit Narechania</a> at <a className="advisor-link" href="https://datavisards.com" target="_blank" rel="noreferrer">HKUST's DataVisards Lab</a> on AI-assisted sensemaking and interactive systems.</p>
+              <p>I currently work with <a className="advisor-link" href="https://zhuoranlu.github.io/" target="_blank" rel="noreferrer">Prof. Zhuoran Lu</a> from <a className="advisor-link" href="https://www.hku.hk/" target="_blank" rel="noreferrer">the University of Hong Kong</a> on Human–AI Interaction research and collaborate with <a className="advisor-link" href="https://narechania.com/" target="_blank" rel="noreferrer">Prof. Arpit Narechania</a> at <a className="advisor-link" href="https://datavisards.com" target="_blank" rel="noreferrer">HKUST's DataVisards Lab</a> on AI-assisted sensemaking and interactive systems.</p>
               <div className="opportunity"><p><strong>I am currently preparing for PhD applications for 2027 and am open to new PhD opportunities and research collaborations.</strong> If you think our research interests overlap, feel free to <a href="mailto:yuxuan.du.sherry@gmail.com">email me</a>.</p></div>
               <h3 className="about-subheading">Research Interests</h3>
               <p>My research focuses on <strong>AI-mediated judgment and decision-making</strong>, particularly in two areas:</p>
@@ -259,9 +285,8 @@ export default function Home() {
 
           <section className="page-section research-page" id="research" aria-labelledby="research-heading">
             <header className="page-heading"><h2 id="research-heading">Research</h2></header>
-            <div className="research-group selected-group"><h3 className="group-heading">Selected Research</h3><ResearchList items={selected} onEnlarge={setEnlargedFigure} /><p className="author-note">* Equal contribution.</p></div>
-            <div className="research-group ongoing-group"><h3 className="group-heading">Ongoing Research</h3><ResearchList items={ongoing} onEnlarge={setEnlargedFigure} variant="ongoing" /></div>
-            <div className="research-group earlier-group"><h3 className="group-heading">Earlier Research</h3><ResearchList items={earlier} onEnlarge={setEnlargedFigure} variant="earlier" /></div>
+            <div className="research-group selected-group"><h3 className="group-heading">Selected Research</h3><ResearchList items={selected} /><p className="author-note">* Equal contribution.<span># Corresponding author</span></p></div>
+            <div className="research-group ongoing-group"><h3 className="group-heading">Ongoing Research</h3><ResearchList items={ongoing} variant="ongoing" /></div>
           </section>
 
           <section className="page-section beyond-page" id="beyond" aria-labelledby="beyond-heading">
@@ -276,9 +301,8 @@ export default function Home() {
               <figure className="journal-outdoor"><img src="/photos/outdoor-climbing-900.webp" srcSet="/photos/outdoor-climbing-450.webp 450w, /photos/outdoor-climbing-900.webp 900w" sizes={journalImageSizes} width="900" height="1200" alt="Yuxuan climbing an outdoor rock face under a cloudy sky" loading="lazy" decoding="async" /></figure>
             </div>
           </section>
-          <footer className="site-footer"><span>© {new Date().getFullYear()} Yuxuan Du</span></footer>
+          <footer className="site-footer"><span>© {new Date().getFullYear()} Yuxuan Du<br />Last updated December 20, 2026</span></footer>
         </main>
-        {enlargedFigure && <ResearchFigureViewer figure={enlargedFigure} onClose={() => setEnlargedFigure(null)} />}
       </div>
   );
 }
