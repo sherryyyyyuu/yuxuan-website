@@ -223,7 +223,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 @media(max-width:700px){.research-page .page-heading h2{font-size:1.5rem}}
 .research-authors sup{font-size:1em;color:var(--ink)}
 
-.pending-page{display:inline-block;white-space:nowrap;margin-left:3px}.research-title{text-wrap:balance}
+.pending-page{display:inline-block;white-space:nowrap;margin-left:3px}
+.research-title { text-wrap: pretty; }
 .research-authors sup{font-size:.8em;vertical-align:baseline;position:relative;top:-.45em;line-height:0;margin-left:1px}
 
 @media(min-width:701px){
